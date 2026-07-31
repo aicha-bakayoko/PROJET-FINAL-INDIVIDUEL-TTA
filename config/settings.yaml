@@ -1,0 +1,58 @@
+# ---------------------------------------------------------------------------
+# Global run settings. Everything downstream (ingest, ETL, analytics,
+# dashboard) reads from this file plus countries.yaml / products.yaml /
+# indicators.yaml, so scope can change without touching code.
+# ---------------------------------------------------------------------------
+years:
+  start: 2004
+  end: 2025   # ETL clips to each domain's actual last available year if lower
+
+# "bulk" (default): full normalized zip per domain, no auth, fully offline
+# afterwards. "api": targeted FAOSTAT REST API - currently flaky/requires a
+# token (FAOSTAT_TOKEN in .env); only use as a secondary/enrichment path.
+default_source: bulk
+
+forecast:
+  horizon: 3            # years ahead
+  min_obs: 8             # minimum observations required to attempt ARIMA
+  interval_level: 0.80   # prediction interval coverage
+  max_backtest_folds: 5  # rolling-origin folds; auto-reduced for short series
+
+anomalies:
+  z_threshold: 2.0        # rolling z-score alert threshold
+  iqr_multiplier: 1.5     # full-series IQR fence multiplier
+  rolling_window: 5
+  changepoint_penalty: 2  # ruptures PELT penalty scale (BIC-like: scale * log(n) * variance, "l2" cost model)
+  max_breakpoints: 2      # sanity cap for ~20-point series
+
+scenarios:
+  shock_pct_min: -50
+  shock_pct_max: 20
+
+llm:
+  provider: openrouter
+  base_url: https://openrouter.ai/api/v1
+  # Ordered fallback list: the client tries each until one responds.
+  # Primary is the PAID qwen3-next-80b-a3b-instruct (~$0.10/$1.10 per 1M
+  # prompt/completion tokens - negligible for a short memo): the free-tier
+  # "Venice" provider backing every free candidate below shares one rate
+  # limit pool across models, so under any real usage load the free tier
+  # alone kept exhausting and falling back to the template. The free models
+  # stay as a fallback in case the paid one has an outage.
+  # Deliberately NOT using "openrouter/free" (OpenRouter's own auto-router)
+  # or nemotron-3: tested live and both silently route to / are reasoning
+  # models whose raw chain-of-thought leaks into message.content instead of
+  # a clean final answer - since that's a non-empty response, not an error,
+  # the fallback loop below doesn't skip past it, so a "successful" call
+  # can still produce unusable output. Plain "-instruct" models don't have
+  # this failure mode.
+  model_candidates:
+    - qwen/qwen3-next-80b-a3b-instruct
+    - meta-llama/llama-3.3-70b-instruct:free
+    - qwen/qwen3-next-80b-a3b-instruct:free
+    - meta-llama/llama-3.2-3b-instruct:free
+  temperature: 0.2
+  # Generous headroom: even instruct models can occasionally emit a short
+  # planning preamble despite the system prompt forbidding it.
+  max_tokens: 2000
+  faithfulness_policy: warn   # "warn" (show banner) or "strict" (block/regenerate)

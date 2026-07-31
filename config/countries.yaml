@@ -1,0 +1,70 @@
+# ---------------------------------------------------------------------------
+# African countries in scope. Countries are matched by NAME (case-insensitive,
+# against any of `aliases`) to the "Area" column of the FAOSTAT bulk data -
+# NOT by hardcoded numeric Area Code. This avoids trusting a memorized/guessed
+# code table: the ETL resolves the actual FAOSTAT Area Code straight from the
+# downloaded data at build time and fails loudly if a name has zero or more
+# than one match, so mistakes surface immediately instead of silently mapping
+# to the wrong country.
+# ---------------------------------------------------------------------------
+countries:
+  - key: nigeria
+    name_en: Nigeria
+    name_fr: Nigeria
+    aliases: [Nigeria]
+  - key: ethiopia
+    name_en: Ethiopia
+    name_fr: Ethiopie
+    aliases: [Ethiopia]
+  - key: egypt
+    name_en: Egypt
+    name_fr: Egypte
+    aliases: [Egypt]
+  - key: south_africa
+    name_en: South Africa
+    name_fr: Afrique du Sud
+    aliases: ["South Africa"]
+  - key: kenya
+    name_en: Kenya
+    name_fr: Kenya
+    aliases: [Kenya]
+  - key: tanzania
+    name_en: Tanzania
+    name_fr: Tanzanie
+    aliases: ["United Republic of Tanzania", Tanzania]
+  - key: morocco
+    name_en: Morocco
+    name_fr: Maroc
+    aliases: [Morocco]
+  - key: algeria
+    name_en: Algeria
+    name_fr: Algerie
+    aliases: [Algeria]
+  - key: ghana
+    name_en: Ghana
+    name_fr: Ghana
+    aliases: [Ghana]
+  - key: uganda
+    name_en: Uganda
+    name_fr: Ouganda
+    aliases: [Uganda]
+  - key: mozambique
+    name_en: Mozambique
+    name_fr: Mozambique
+    aliases: [Mozambique]
+  - key: cameroon
+    name_en: Cameroon
+    name_fr: Cameroun
+    aliases: [Cameroon]
+  - key: cote_divoire
+    name_en: "Cote d'Ivoire"
+    name_fr: "Cote d'Ivoire"
+    aliases: ["Cote d'Ivoire", "Côte d'Ivoire", "Ivory Coast"]
+  - key: senegal
+    name_en: Senegal
+    name_fr: Senegal
+    aliases: [Senegal]
+  - key: mali
+    name_en: Mali
+    name_fr: Mali
+    aliases: [Mali]

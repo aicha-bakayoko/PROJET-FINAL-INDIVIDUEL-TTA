@@ -1,0 +1,30 @@
+# Environment
+.env
+.venv/
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# Data (downloaded / generated; do not commit large source archives)
+data/raw/
+data/interim/
+*.zip
+
+# data/processed/ IS committed - it's the small (~300KB) parquet output the
+# deployed API actually serves at runtime, not a build artifact to regenerate.
+
+# Frontend (Next.js)
+frontend/node_modules/
+frontend/.next/
+frontend/next-env.d.ts
+
+# OS / IDE
+.DS_Store
+Thumbs.db

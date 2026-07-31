@@ -1,0 +1,95 @@
+# ---------------------------------------------------------------------------
+# FAOSTAT domains and the elements pulled from each one. Elements are matched
+# by EXACT NAME (case-insensitive) against the actual "Element" values in the
+# downloaded bulk data - not by hardcoded numeric Element Code, and not by
+# substring, since e.g. a substring match on "Yield" would also catch
+# "Yield/Carcass Weight" and a substring on "Production" would risk catching
+# unrelated aggregate elements. Every `match_values` entry below was verified
+# live against the real downloaded QCL/TCL/PP/EI bulk CSVs (2026-07 release),
+# not assumed from documentation or memory.
+#
+# `expected_unit` is the unit `etl/harmonize.py` checks every matched row
+# against (also verified live); a mismatch is logged into
+# data_quality_report.json rather than silently coerced, since the same
+# Element can carry different units across FAOSTAT domains/releases (the
+# "control units" guardrail).
+#
+# `bulk_hint` is only a starting guess for the zip filename; the ETL resolves
+# the real filename from FAOSTAT's own dataset index (datasets_E.xml) at
+# runtime and only falls back to this hint if the index lookup fails.
+# ---------------------------------------------------------------------------
+domains:
+  production:
+    code: QCL
+    label_en: Production (Crops & Livestock)
+    label_fr: Production (cultures et elevage)
+    bulk_hint: "Production_Crops_Livestock_E_All_Data_(Normalized).zip"
+    elements:
+      production:
+        match_values: ["Production"]
+        expected_unit: ["t"]
+        label_en: Production
+        label_fr: Production
+      area_harvested:
+        match_values: ["Area harvested"]
+        expected_unit: ["ha"]
+        label_en: Area harvested
+        label_fr: Superficie recoltee
+      yield:
+        match_values: ["Yield"]
+        expected_unit: ["kg/ha", "hg/ha"]
+        label_en: Yield
+        label_fr: Rendement
+
+  trade:
+    code: TCL
+    label_en: Trade (Crops & Livestock)
+    label_fr: Commerce (cultures et elevage)
+    bulk_hint: "Trade_CropsLivestock_E_All_Data_(Normalized).zip"
+    elements:
+      import_qty:
+        match_values: ["Import quantity"]
+        expected_unit: ["t"]
+        label_en: Import quantity
+        label_fr: Quantite importee
+      import_val:
+        match_values: ["Import value"]
+        expected_unit: ["1000 USD"]
+        label_en: Import value
+        label_fr: Valeur importee
+      export_qty:
+        match_values: ["Export quantity"]
+        expected_unit: ["t"]
+        label_en: Export quantity
+        label_fr: Quantite exportee
+      export_val:
+        match_values: ["Export value"]
+        expected_unit: ["1000 USD"]
+        label_en: Export value
+        label_fr: Valeur exportee
+
+  prices:
+    code: PP
+    label_en: Producer Prices
+    label_fr: Prix a la production
+    bulk_hint: "Prices_E_All_Data_(Normalized).zip"
+    elements:
+      producer_price_usd:
+        match_values: ["Producer Price (USD/tonne)"]
+        expected_unit: ["USD"]  # unit is plain "USD"; the "/tonne" is only in the Element label
+        label_en: "Producer price (USD/t)"
+        label_fr: "Prix producteur (USD/t)"
+        note: "FAO's own USD conversion, not independently FX-adjusted; see docs/data_dictionary.md before cross-country comparison."
+
+  emissions:
+    code: EI
+    label_en: Emissions intensities
+    label_fr: "Intensites d'emissions"
+    bulk_hint: "Environment_Emissions_intensities_E_All_Data_(Normalized).zip"
+    elements:
+      emissions_intensity:
+        match_values: ["Emissions intensity"]
+        expected_unit: ["kg CO2eq/kg"]
+        label_en: Emissions intensity
+        label_fr: "Intensite d'emissions"
+        note: "FAOSTAT crop-level emissions-intensity coverage is sparse (mainly rice) - absence for a product/country is a data-coverage fact, not a zero."

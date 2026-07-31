@@ -1,0 +1,47 @@
+# ---------------------------------------------------------------------------
+# Products in scope. Like countries.yaml, products are matched by EXACT NAME
+# (case-insensitive) against the "Item" column of each FAOSTAT domain - NOT by
+# hardcoded numeric Item Code. `aliases` were verified live against the ACTUAL
+# MAIN DATA CSVs inside the downloaded QCL/TCL/PP bulk zips (2026-07 release,
+# not just their companion *_ItemCodes.csv sidecar files, which turned out to
+# use different punctuation - e.g. the sidecar lists "Cassava; fresh" with a
+# semicolon while the real data rows use "Cassava, fresh" with a comma; only
+# the main-CSV spelling matters for matching). `etl/harmonize.py` logs exactly
+# which alias matched in which domain so the QCL<->TCL<->PP crosswalk stays
+# auditable rather than assumed 1:1. Matching is EXACT, not substring, because
+# e.g. a substring match on "Mali"/"cassava" would also catch
+# "Somalia"/"Cassava leaves".
+# ---------------------------------------------------------------------------
+products:
+  - key: maize
+    name_en: Maize
+    name_fr: Mais
+    aliases: ["Maize (corn)"]
+  - key: rice
+    name_en: Rice
+    name_fr: Riz
+    aliases: ["Rice"]
+  - key: wheat
+    name_en: Wheat
+    name_fr: Ble
+    aliases: ["Wheat"]
+  - key: cassava
+    name_en: Cassava
+    name_fr: Manioc
+    aliases: ["Cassava, fresh"]
+  - key: sorghum
+    name_en: Sorghum
+    name_fr: Sorgho
+    aliases: ["Sorghum"]
+  - key: millet
+    name_en: Millet
+    name_fr: Mil
+    aliases: ["Millet"]
+  - key: groundnuts
+    name_en: Groundnuts
+    name_fr: Arachides
+    aliases: ["Groundnuts, excluding shelled"]
+  - key: sugar_cane
+    name_en: Sugar cane
+    name_fr: Canne a sucre
+    aliases: ["Sugar cane"]

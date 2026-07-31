@@ -1,0 +1,139 @@
+{
+  "generated_at": "2026-07-16T18:17:14.561993+00:00",
+  "source": "bulk",
+  "year_start": 2004,
+  "year_end": 2025,
+  "total_rows": 15070,
+  "domains": {
+    "production": {
+      "status": "ok",
+      "raw_rows": 4209110,
+      "matched_rows": 6864,
+      "unexpected_unit_rows": 0,
+      "countries_covered": [
+        "algeria",
+        "cameroon",
+        "cote_divoire",
+        "egypt",
+        "ethiopia",
+        "ghana",
+        "kenya",
+        "mali",
+        "morocco",
+        "mozambique",
+        "nigeria",
+        "senegal",
+        "south_africa",
+        "tanzania",
+        "uganda"
+      ],
+      "products_covered": [
+        "cassava",
+        "groundnuts",
+        "maize",
+        "millet",
+        "rice",
+        "sorghum",
+        "sugar_cane",
+        "wheat"
+      ],
+      "seconds": 10.1
+    },
+    "trade": {
+      "status": "ok",
+      "raw_rows": 17270631,
+      "matched_rows": 6756,
+      "unexpected_unit_rows": 0,
+      "countries_covered": [
+        "algeria",
+        "cameroon",
+        "cote_divoire",
+        "egypt",
+        "ethiopia",
+        "ghana",
+        "kenya",
+        "mali",
+        "morocco",
+        "mozambique",
+        "nigeria",
+        "senegal",
+        "south_africa",
+        "tanzania",
+        "uganda"
+      ],
+      "products_covered": [
+        "cassava",
+        "groundnuts",
+        "maize",
+        "millet",
+        "rice",
+        "sorghum",
+        "sugar_cane",
+        "wheat"
+      ],
+      "seconds": 48.1
+    },
+    "prices": {
+      "status": "ok",
+      "raw_rows": 1319563,
+      "matched_rows": 1150,
+      "unexpected_unit_rows": 0,
+      "countries_covered": [
+        "algeria",
+        "cameroon",
+        "cote_divoire",
+        "egypt",
+        "ethiopia",
+        "ghana",
+        "kenya",
+        "mali",
+        "morocco",
+        "mozambique",
+        "nigeria",
+        "senegal",
+        "south_africa",
+        "tanzania"
+      ],
+      "products_covered": [
+        "cassava",
+        "groundnuts",
+        "maize",
+        "millet",
+        "rice",
+        "sorghum",
+        "sugar_cane",
+        "wheat"
+      ],
+      "seconds": 3.2
+    },
+    "emissions": {
+      "status": "ok",
+      "raw_rows": 409511,
+      "matched_rows": 300,
+      "unexpected_unit_rows": 0,
+      "countries_covered": [
+        "algeria",
+        "cameroon",
+        "cote_divoire",
+        "egypt",
+        "ethiopia",
+        "ghana",
+        "kenya",
+        "mali",
+        "morocco",
+        "mozambique",
+        "nigeria",
+        "senegal",
+        "south_africa",
+        "tanzania",
+        "uganda"
+      ],
+      "products_covered": [
+        "rice"
+      ],
+      "seconds": 1.0
+    }
+  },
+  "missing_countries_in_panel": [],
+  "missing_products_in_panel": []
+}
